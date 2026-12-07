@@ -26,7 +26,7 @@ const goldenDir = "testdata/gpxgo-v1.4.0"
 // one.
 var goldenSkips = []struct{ dir, reason string }{
 	{"14-positionless-ends", `gpxgo fails the whole parse on <wpt lat="bad"> (strconv.ParseFloat), and would read a <trkpt> without lat as 0; this package drops unusable points and waypoints`},
-	{"17-route-only-promotion", "gpxgo ignores <rte> for the polyline and yields an empty string; this package promotes routes (D-06), so a route-only file gets a real polyline"},
+	{"17-route-only-promotion", "gpxgo ignores <rte> for the polyline and yields an empty string; this package promotes routes, so a route-only file gets a real polyline"},
 }
 
 func goldenSkip(dir string) (string, bool) {
@@ -117,8 +117,7 @@ func TestPolylineGoldenCorpus(t *testing.T) {
 	}
 }
 
-// goldenCases is the number of generated documents; the plan requires at least
-// 1000.
+// goldenCases is the number of generated documents, at least 1000.
 const goldenCases = 1200
 
 // genDoc writes one generated GPX document. The coordinates are formatted with
