@@ -21,6 +21,15 @@ func ValidateGpxHandler() func(e *core.RecordRequestEvent) error {
 		rec := e.Record
 		has := func(name string) bool { return rec.Collection().Fields.GetByName(name) != nil }
 
+		// Both are derived by the server from the gpx; whatever the client sent
+		// is discarded and the stored values stay (Pitfall 4). The track hook
+		// then writes only server-encoded bytes.
+		for _, name := range []string{"track", "track_version"} {
+			if has(name) {
+				rec.Set(name, rec.Original().GetRaw(name))
+			}
+		}
+
 		uploads := rec.GetUnsavedFiles("gpx")
 		if len(uploads) == 0 {
 			// Removing the file resets the geometry but keeps the metrics.
